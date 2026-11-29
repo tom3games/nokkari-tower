@@ -23,10 +23,10 @@
 :root{--cream:#fbf5e9;--ink:#2b2b2b;--sky:#7ec8f0;--yel:#ffd34d;--org:#ff8a3d;--pink:#ff9ec4;--grn:#7bd389;--soft:#6d6a63;
   --round:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--cream)}
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--round);color:var(--ink);overflow:hidden;height:100svh;background:var(--cream)}
+html{height:100%;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--cream)}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:var(--round);color:var(--ink);overflow:hidden;height:100%;background:var(--cream)}
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.view{position:fixed;inset:0;height:100svh;overflow:hidden;z-index:2;background:var(--cream)}
+.view{position:fixed;inset:0;overflow:hidden;z-index:2;background:var(--cream)}
 .wrap{position:relative;height:100%;max-width:480px;margin:0 auto}
 /* 蛍光ペンの線（ヘッダーの「本気」と同じ） */
 .mk{background:linear-gradient(transparent 58%,var(--yel) 58%,var(--yel) 92%,transparent 92%);padding:0 .08em}
@@ -100,7 +100,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
 /* 遊び方 */
 .ovl{position:fixed;inset:0;z-index:80;background:rgba(43,43,43,.45);display:flex;align-items:center;justify-content:center;padding:16px}
-.ovl .in{position:relative;width:min(100%,420px);max-height:calc(100svh - 32px);overflow:auto;padding:20px 18px 14px;background:var(--cream);border:3px solid var(--ink);border-radius:18px}
+.ovl .in{position:relative;width:min(100%,420px);max-height:100%;overflow:auto;padding:20px 18px 14px;background:var(--cream);border:3px solid var(--ink);border-radius:18px}
 .ovl h3{font-size:22px;font-weight:800;margin-bottom:10px}
 .ovl ol{padding-left:1.2em;display:flex;flex-direction:column;gap:9px;font-size:15px;font-weight:500;line-height:1.6}
 .ovl ol b{font-weight:800;background:linear-gradient(transparent 60%,var(--yel) 60%)}
@@ -176,7 +176,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <script src="sfx.js?v=1"></script>
 <script src="atlas.js?v=1"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=4"></script>
+<script src="game.js?v=5"></script>
 <script src="support.js?v=4" data-ja="プリン" data-en="a pudding"></script>
 </body>
 </html>
