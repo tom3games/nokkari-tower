@@ -41,7 +41,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 #loadBar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
 
 /* タイトル */
-#vTitle .wrap{display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px calc(14px + calc(env(safe-area-inset-bottom) + var(--inapp-bot,0px)))}
+#vTitle{display:flex;flex-direction:column;padding-bottom:calc(12px + env(safe-area-inset-bottom) + var(--inapp-bot,0px))}
+#vTitle .wrap{flex:1;min-height:0;height:auto;width:100%;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px 2px}
 #tH{font-weight:800;font-size:min(14vw,62px,7.8svh);line-height:1.08;letter-spacing:.01em}
 #tH span{display:block}
 #tH .b{margin-left:.9em;width:fit-content}
@@ -50,7 +51,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 #tArt{position:absolute;inset:0;width:100%;height:100%}
 #tBest{font-size:14px;font-weight:800;min-height:18px;text-align:center;margin-bottom:6px}
 /* 一番押してほしいボタン = 水色が持つ白い板 */
-#bStart{align-self:center;width:min(74vw,290px);height:62px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-size:23px;font-weight:800;letter-spacing:.14em;transform:rotate(-1.5deg);box-shadow:0 5px 0 var(--ink)}
+.tStart{display:flex;align-items:center;justify-content:center;gap:12px}
+#bHow{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);display:grid;place-items:center;color:var(--ink);padding:0}
+#bHow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#bHow:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+#bStart{flex:1;min-width:0;max-width:300px;height:62px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-size:23px;font-weight:800;letter-spacing:.14em;transform:rotate(-1.5deg);box-shadow:0 5px 0 var(--ink)}
 #bStart:active{transform:rotate(-1.5deg) translateY(4px);box-shadow:0 1px 0 var(--ink)}
 .tLinks{display:flex;gap:16px;justify-content:center;margin-top:12px;align-items:center}
 .tLinks button{min-height:44px;padding:0 8px;font-size:15px;font-weight:800;color:var(--soft)}
@@ -101,7 +106,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ovl ol b{font-weight:800;background:linear-gradient(transparent 60%,var(--yel) 60%)}
 .ovl small{display:block;margin-top:12px;font-size:11px;line-height:1.5;color:var(--soft)}
 .ovl .close{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;font-size:16px;font-weight:800;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
-@media (max-height:700px){#tH{font-size:min(12vw,50px,7.4svh)}#bStart{height:54px}.tLinks{margin-top:4px}#hN{font-size:38px}.ovl ol{font-size:14px;gap:6px}.endBtns .row{--bh:50px}}
+@media (max-height:700px){#tH{font-size:min(12vw,50px,7.4svh)}#bStart{height:54px}#bHow{width:50px;height:50px}.tLinks{margin-top:4px}#hN{font-size:38px}.ovl ol{font-size:14px;gap:6px}.endBtns .row{--bh:50px}}
+@media (max-height:660px){#tH{font-size:min(10.5vw,44px,6.4svh)}#tSub{margin-top:4px;font-size:13px}#tBest{margin-bottom:2px}.tLinks{margin-top:0}}
 </style>
 </head>
 <body>
@@ -113,8 +119,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <p id="tSub"></p>
     <div id="tArtBox"><canvas id="tArt" aria-hidden="true"></canvas></div>
     <p id="tBest"></p>
-    <button id="bStart"></button>
-    <div class="tLinks"><button id="bHow"></button><button id="bLang"></button><button id="bMute" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button></div>
+    <div class="tStart"><button id="bStart"></button><button id="bHow" type="button" aria-label="遊び方"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.3a3.1 3.1 0 1 1 4.3 2.8c-.8.4-1.3 1-1.3 1.9M12 18.2h.01"/></svg></button></div>
+    <div class="tLinks"><button id="bLang"></button><button id="bMute" aria-label="sound"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" style="display:none"/></svg></button></div>
   </div>
 </main>
 
@@ -170,7 +176,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <script src="sfx.js?v=1"></script>
 <script src="atlas.js?v=1"></script>
 <script src="data.js?v=1"></script>
-<script src="game.js?v=3"></script>
+<script src="game.js?v=4"></script>
 <script src="support.js?v=4" data-ja="プリン" data-en="a pudding"></script>
 </body>
 </html>
