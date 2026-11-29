@@ -593,7 +593,7 @@ function applyLang() {
   document.documentElement.lang = lang
   $('#tH').innerHTML = `<span>${t.title[0]}</span><span class="b"><span class="mk">${t.title[1]}</span></span>`
   $('#tSub').textContent = t.sub; $('#bStart').textContent = t.start; $('#bHow').textContent = t.how; $('#bLang').textContent = t.lang
-  $('#loadTxt').textContent = t.loading; $('#bAgain').textContent = t.again; $('#bSave').textContent = t.save; $('#bPost').textContent = t.post
+  $('#loadTxt').textContent = t.loading; $('#bAgain').textContent = t.again; $('#bPost').textContent = t.post
   $('#howH').textContent = t.howH; $('#howBody').innerHTML = t.howList.map(s => `<li>${s}</li>`).join(''); $('#howClose').textContent = t.close
   $('#howCred').textContent = lang === 'ja' ? '音: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory ほか（CC0）' : 'Sound: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory and others (CC0)'
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches
@@ -693,16 +693,6 @@ function showEnd() {
   window.TM && TM.end(n, n >= 15)
   applyLang()
 }
-on('#bSave', async () => {
-  window.TM && TM.share('save')
-  const el = $('#res')
-  el.toBlob(async blob => {
-    if (!blob) return
-    const file = new File([blob], 'nokkari-tower.png', { type: 'image/png' })
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return } catch (e) { if (e && e.name === 'AbortError') return } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nokkari-tower.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1000)
-  }, 'image/png')
-})
 on('#bPost', () => {
   window.TM && TM.share('x')
   const r = G.result || { best: 0, rank: '' }
