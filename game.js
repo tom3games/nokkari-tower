@@ -6,9 +6,10 @@ window.__jsUp = true
 const D = NT_DATA, A = NT_ATLAS
 const $ = s => document.querySelector(s)
 const on = (s, f) => $(s).addEventListener('click', f)
-const isJa = () => (navigator.language || 'ja').toLowerCase().startsWith('ja')
+const devLang = () => { const l = (navigator.language || 'ja').toLowerCase().slice(0, 2); return l === 'ja' ? 'ja' : l === 'ko' ? 'ko' : 'en' }
 let lang = 'ja'
-try { lang = localStorage.getItem('nt_lang') || (isJa() ? 'ja' : 'en') } catch (e) { lang = isJa() ? 'ja' : 'en' }
+try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('nt_lang') || devLang() } catch (e) { lang = devLang() }
+if (!['ja', 'en', 'ko'].includes(lang)) lang = 'ja'
 const T = () => D.TXT[lang]
 
 // ---- 乱数（種を固定できる） ----
@@ -592,20 +593,21 @@ function applyLang() {
   const t = T()
   document.documentElement.lang = lang
   $('#tH').innerHTML = `<span>${t.title[0]}</span><span class="b"><span class="mk">${t.title[1]}</span></span>`
-  $('#tSub').textContent = t.sub; $('#bStart').textContent = t.start; $('#bHow').setAttribute('aria-label', t.how); $('#bLang').textContent = t.lang
+  $('#tSub').textContent = t.sub; $('#bStart').textContent = t.start; $('#bHow').setAttribute('aria-label', t.how); lm.refresh()
   $('#loadTxt').textContent = t.loading; $('#bAgain').textContent = t.again; $('#bPost').setAttribute('aria-label', t.post)
   $('#howH').textContent = t.howH; $('#howBody').innerHTML = t.howList.map(s => `<li>${s}</li>`).join(''); $('#howClose').textContent = t.close
-  $('#howCred').textContent = lang === 'ja' ? '音: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory ほか（CC0）' : 'Sound: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory and others (CC0)'
+  $('#howCred').textContent = lang === 'ko' ? t.credits : lang === 'ja' ? '音: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory ほか（CC0）' : 'Sound: Kenney / rubberduck / Joseph Sardin / SpringySpringo / Almitory and others (CC0)'
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches
   $('#tutT').textContent = fine ? t.tutM : t.tutT
   let b = 0; try { b = +localStorage.getItem('nt_best') || 0 } catch (e) {}
   $('#tBest').textContent = b ? t.best(b) : ''
+  if (lang === 'ko' && document.fonts) document.fonts.load('800 30px "Gothic A1"', '가').then(() => { if (G.scene === 'end') drawRes() }).catch(() => {})
   if (G.scene === 'end') drawRes()
 }
 function setMuteIcons() { for (const s of ['#bMute', '#bMute2']) { const el = $(s); el.querySelector('.wave').style.display = muted ? 'none' : ''; el.querySelector('.x').style.display = muted ? '' : 'none' } }
 function toggleMute() { muted = !muted; Snd.setMute(muted); try { localStorage.setItem('nt_mute', muted ? '1' : '0') } catch (e) {} setMuteIcons() }
 on('#bMute', () => { Snd.init(); toggleMute() }); on('#bMute2', () => { Snd.init(); toggleMute() })
-on('#bLang', () => { lang = lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('nt_lang', lang) } catch (e) {} applyLang() })
+const lm = LangMenu($('#bLang'), { langs: ['ja', 'en', 'ko'], get: () => lang, set: l => { lang = l; try { localStorage.setItem('nt_lang', lang) } catch (e) {} applyLang() } })
 on('#bHow', () => { sfx('click', { vol: 0.5 }); $('#how').hidden = false })
 on('#howClose', () => { $('#how').hidden = true })
 $('#how').addEventListener('click', e => { if (e.target.id === 'how') $('#how').hidden = true })
@@ -628,7 +630,7 @@ function drawCard(c, Wc, Hc) {
   const t = T(), n = G.best, rk = rankOf(n)
   c.setTransform(1, 0, 0, 1, 0, 0)
   c.fillStyle = '#fbf5e9'; c.fillRect(0, 0, Wc, Hc)
-  const F = (wt, px) => `${wt} ${px}px "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif`
+  const F = (wt, px) => `${wt} ${px}px "M PLUS Rounded 1c","Gothic A1","Hiragino Maru Gothic ProN",sans-serif`
   c.fillStyle = INK; c.textBaseline = 'alphabetic'; c.textAlign = 'left'
   c.font = F(800, 46); c.fillText(t.cardTitle, 70, 116)
   squiggle(c, 70 + c.measureText(t.cardTitle).width + 24, 100, 46, 6, '#ff9ec4', 6)
@@ -636,7 +638,7 @@ function drawCard(c, Wc, Hc) {
   c.font = F(800, 250); const numW = c.measureText(String(n)).width
   c.fillStyle = '#ffd34d'; c.fillRect(62, 336, numW + 20, 64)
   c.fillStyle = INK; c.fillText(String(n), 70, 390)
-  c.font = F(800, 84); c.fillText(lang === 'ja' ? '段' : 'high', 80 + numW, 390)
+  c.font = F(800, 84); c.fillText(({ ja: '段', ko: '단' })[lang] || 'high', 80 + numW, 390)
   c.font = F(800, 50); c.fillText(rk[lang], 72, 488)
   c.font = F(500, 34); c.fillStyle = '#6d6a63'; c.fillText(t.resNote, 74, 546)
   // 塔（まっすぐ立てて描く）

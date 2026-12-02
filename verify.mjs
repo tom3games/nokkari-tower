@@ -6,7 +6,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
 const ROOT = import.meta.dirname
 mkdirSync(ROOT + '/shots', { recursive: true })
-const PORT = 6583
+const PORT = Number(process.env.VPORT || 6583)
 const server = spawn(process.execPath, ['server.mjs'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT) } })
 await new Promise(r => setTimeout(r, 400))
 const URL0 = `http://localhost:${PORT}/`
@@ -152,7 +152,7 @@ await t('ページを離れたら BGM と環境音が止まる', async () => {
 })
 await t('英語に切り替えると文言が英語・結果も英語', async () => {
   const q = await open(browser)
-  await q.click('#bLang')
+  await q.click('#bLang'); await q.click('#langMenu [data-l=en]')
   const a = await q.evaluate(() => ({ h: document.querySelector('#tH').textContent, b: document.querySelector('#bStart').textContent }))
   await q.click('#bStart'); await q.evaluate(() => { nt.dbg.pause(); nt.dbg.stack(['cube', 'bean', 'pink']); nt.dbg.finish(); nt.dbg.tick(120) })
   const r = await q.evaluate(() => ({ rank: nt.result().rank, again: document.querySelector('#bAgain').textContent, home: (document.querySelector('#tmHome') || {}).textContent }))
