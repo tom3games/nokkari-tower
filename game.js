@@ -673,7 +673,7 @@ function drawCard(c, Wc, Hc) {
 }
 function wrap(c, s, maxW) {
   const out = []; let cur = ''
-  for (const ch of (lang === 'ja' ? [...s] : s.split(/(?<= )/))) { if (c.measureText(cur + ch).width > maxW && cur) { out.push(cur.trim()); cur = ch } else cur += ch }
+  for (const ch of (lang === 'ja' ? [...s] : s.replace(/ /g, ' \u0000').replace(/\u0000$/, '').split('\u0000'))) { if (c.measureText(cur + ch).width > maxW && cur) { out.push(cur.trim()); cur = ch } else cur += ch }
   if (cur) out.push(cur.trim()); return out
 }
 function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath() }
@@ -708,7 +708,7 @@ async function boot() {
   const list = ['snd/pop1.mp3', 'snd/thud1.mp3', 'snd/slime1.mp3', 'snd/sq1.mp3', 'snd/splat1.mp3', 'snd/swish1.mp3', 'snd/click.mp3']
   let done = 0; const total = list.length + 2, bar = $('#loadBar i')
   const tick = () => { done++; bar.style.width = Math.round(done / total * 100) + '%' }
-  const img = new Promise(ok => { IMG.onload = () => { imgOk = true; makeGold(); ok() }; IMG.onerror = () => ok(); IMG.src = A.img + '?v=1' }).then(tick)
+  const img = new Promise(ok => { IMG.onload = () => { imgOk = true; makeGold(); ok() }; IMG.onerror = () => ok(); IMG.src = A.img + '?v=8' }).then(tick)
   const font = (document.fonts ? Promise.all([document.fonts.load('800 20px "M PLUS Rounded 1c"', 'のっかりタワー段0123456789'), document.fonts.load('500 20px "M PLUS Rounded 1c"', 'あ')]) : Promise.resolve()).catch(() => {}).then(tick)
   const snds = list.map(u => fetch(u).then(r => r.arrayBuffer()).catch(() => {}).then(tick))
   await Promise.race([Promise.all([img, font, ...snds]), new Promise(r => setTimeout(r, 12000))])
